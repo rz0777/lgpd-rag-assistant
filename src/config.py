@@ -12,3 +12,8 @@ COLLECTION = "lgpd"
 
 EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-m3")
 MAX_CHUNK_CHARS = int(os.getenv("MAX_CHUNK_CHARS", "2000"))
+
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+TOP_K = int(os.getenv("TOP_K", "4"))
