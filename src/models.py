@@ -14,3 +14,4 @@ class Hit:
 class Answer:
     text: str
     hits: list[Hit]
+    query: str = ""  # consulta usada na busca (pode diferir da pergunta)

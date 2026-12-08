@@ -4,3 +4,4 @@ chromadb
 python-dotenv
 ollama
 pytest
+streamlit

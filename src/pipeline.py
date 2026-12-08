@@ -1,12 +1,8 @@
-import re
-
 from src import config
 from src.llm.base import LLMProvider
 from src.models import Answer
 from src.prompts import NOT_FOUND, SYSTEM_PROMPT, build_user_prompt
-
-# hiragana/katakana, ideogramas CJK e hangul
-FOREIGN_SCRIPT_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+from src.textutils import has_foreign_script
 
 LANGUAGE_RETRY_NOTE = (
     "\n\nATENÇÃO: sua resposta anterior saiu em outro idioma. "
@@ -16,20 +12,22 @@ LANGUAGE_FAILURE = "Não consegui gerar a resposta em português. Tente reformul
 
 
 class RagPipeline:
-    def __init__(self, retriever, llm: LLMProvider, min_score: float = config.MIN_SCORE):
+    def __init__(self, retriever, llm: LLMProvider, min_score: float = config.MIN_SCORE, rewriter=None):
         self.retriever = retriever
         self.llm = llm
         self.min_score = min_score
+        self.rewriter = rewriter
 
     def ask(self, question: str) -> Answer:
-        hits = [h for h in self.retriever.search(question) if h.score >= self.min_score]
+        query = self.rewriter.rewrite(question) if self.rewriter else question
+        hits = [h for h in self.retriever.search(query) if h.score >= self.min_score]
         if not hits:
-            return Answer(text=NOT_FOUND, hits=[])
+            return Answer(text=NOT_FOUND, hits=[], query=query)
 
-        user_prompt = build_user_prompt(question, hits)
+        user_prompt = build_user_prompt(question, hits)  # o modelo vê a pergunta original
         text = self.llm.generate(SYSTEM_PROMPT, user_prompt)
-        if FOREIGN_SCRIPT_RE.search(text):  # uma segunda chance
+        if has_foreign_script(text):
             text = self.llm.generate(SYSTEM_PROMPT, user_prompt + LANGUAGE_RETRY_NOTE)
-            if FOREIGN_SCRIPT_RE.search(text):
+            if has_foreign_script(text):
                 text = LANGUAGE_FAILURE
-        return Answer(text=text, hits=hits)
+        return Answer(text=text, hits=hits, query=query)

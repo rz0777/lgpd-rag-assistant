@@ -18,3 +18,4 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 TOP_K = int(os.getenv("TOP_K", "4"))
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.0"))
+USE_REWRITE = os.getenv("USE_REWRITE", "false").lower() == "true"
