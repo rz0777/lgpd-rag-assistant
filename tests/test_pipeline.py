@@ -17,6 +17,19 @@ class SequenceLLM:
         self.calls += 1
         return self.replies.pop(0)
 
+class SpyRetriever:
+    def __init__(self):
+        self.queries = []
+
+    def search(self, question):
+        self.queries.append(question)
+        return [Hit("texto", "7", 3, 3, 0.9)]
+
+
+class UpperRewriter:
+    def rewrite(self, question):
+        return question.upper()
+
 
 class FakeLLM:
     def __init__(self):
@@ -26,6 +39,12 @@ class FakeLLM:
         self.last_user = user
         return "resposta falsa [Art. 7]"
 
+def test_searches_with_rewritten_query_but_answers_original_question():
+    retriever, llm = SpyRetriever(), FakeLLM()
+    answer = RagPipeline(retriever, llm, min_score=0.0, rewriter=UpperRewriter()).ask("oi")
+    assert retriever.queries == ["OI"]
+    assert "Pergunta: oi" in llm.last_user
+    assert answer.query == "OI"
 
 def test_pipeline_returns_answer_and_hits():
     llm = FakeLLM()

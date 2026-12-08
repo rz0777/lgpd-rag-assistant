@@ -8,13 +8,13 @@ import streamlit as st
 from src.llm import get_provider
 from src.pipeline import RagPipeline
 from src.retriever import Retriever
+from src.factory import build_pipeline
 
 st.set_page_config(page_title="Assistente LGPD", page_icon="⚖️")
 
 
-@st.cache_resource  # carrega modelo de embeddings e banco uma vez só
-def load_pipeline() -> RagPipeline:
-    return RagPipeline(Retriever(), get_provider())
+def load_pipeline():
+    return build_pipeline()
 
 
 def show_sources(hits) -> None:
