@@ -1,0 +1,17 @@
+[
+  {"question": "Como funciona o consentimento na LGPD?", "expected": ["8"]},
+  {"question": "Qual o papel do consentimento no tratamento de dados pessoais?", "expected": ["5", "8"]},
+  {"question": "me conte sobre as leis de concentimento adequados para a proteção de dados", "expected": ["7", "8"]},
+  {"question": "O que é dado pessoal sensível?", "expected": ["5", "11"]},
+  {"question": "Quais são os direitos do titular dos dados?", "expected": ["18"]},
+  {"question": "Quando posso tratar dados sem consentimento?", "expected": ["7"]},
+  {"question": "O que é o encarregado de proteção de dados?", "expected": ["41"]},
+  {"question": "O que acontece se houver um vazamento de dados?", "expected": ["48"]},
+  {"question": "Quais são as sanções para quem descumpre a LGPD?", "expected": ["52"]},
+  {"question": "Como funciona o tratamento de dados de crianças?", "expected": ["14"]},
+  {"question": "Posso enviar dados pessoais para outro país?", "expected": ["33"]},
+  {"question": "Quais são os princípios da LGPD?", "expected": ["6"]},
+  {"question": "Qual a capital da França?", "expected": []},
+  {"question": "Me dê uma receita de bolo de cenoura", "expected": []},
+  {"question": "Quem ganhou a última Copa do Mundo?", "expected": []}
+]
