@@ -39,10 +39,10 @@ class FakeLLM:
         self.last_user = user
         return "resposta falsa [Art. 7]"
 
-def test_searches_with_rewritten_query_but_answers_original_question():
+def test_searches_with_both_queries_but_answers_original_question():
     retriever, llm = SpyRetriever(), FakeLLM()
     answer = RagPipeline(retriever, llm, min_score=0.0, rewriter=UpperRewriter()).ask("oi")
-    assert retriever.queries == ["OI"]
+    assert retriever.queries == ["oi", "OI"]  # a original E a reescrita
     assert "Pergunta: oi" in llm.last_user
     assert answer.query == "OI"
 

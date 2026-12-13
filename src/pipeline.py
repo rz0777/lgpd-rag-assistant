@@ -3,6 +3,7 @@ from src.llm.base import LLMProvider
 from src.models import Answer
 from src.prompts import NOT_FOUND, SYSTEM_PROMPT, build_user_prompt
 from src.textutils import has_foreign_script
+from src.retrieval import search_with_rewrite
 
 LANGUAGE_RETRY_NOTE = (
     "\n\nATENÇÃO: sua resposta anterior saiu em outro idioma. "
@@ -19,8 +20,8 @@ class RagPipeline:
         self.rewriter = rewriter
 
     def ask(self, question: str) -> Answer:
-        query = self.rewriter.rewrite(question) if self.rewriter else question
-        hits = [h for h in self.retriever.search(query) if h.score >= self.min_score]
+        found, query = search_with_rewrite(question, self.retriever, self.rewriter)
+        hits = [h for h in found if h.score >= self.min_score]
         if not hits:
             return Answer(text=NOT_FOUND, hits=[], query=query)
 
