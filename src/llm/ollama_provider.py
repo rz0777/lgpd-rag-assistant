@@ -15,6 +15,6 @@ class OllamaProvider:
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
-            options={"temperature": 0.1, "num_ctx": 8192},
+            options={"temperature": 0.1, "num_ctx": 8192, "seed": 42},
         )
         return response["message"]["content"]
