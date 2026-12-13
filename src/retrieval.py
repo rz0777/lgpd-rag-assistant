@@ -15,12 +15,13 @@ def merge_hits(result_lists: list[list[Hit]], k: int) -> list[Hit]:
 
 def search_with_rewrite(question, retriever, rewriter=None, merge=True):
     """Devolve (hits, consulta_usada). Sem rewriter, é uma busca normal."""
+    original = retriever.search(question)
     if rewriter is None:
-        return retriever.search(question), question
+        return original, question
     query = rewriter.rewrite(question)
     if query == question:
-        return retriever.search(question), question
+        return original, question
     rewritten = retriever.search(query)
     if not merge:  # só para o eval comparar as estratégias
         return rewritten, query
-    return merge_hits([retriever.search(question), rewritten], config.TOP_K), query
+    return merge_hits([original, rewritten], config.TOP_K), query
