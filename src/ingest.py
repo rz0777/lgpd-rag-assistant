@@ -2,9 +2,7 @@
 import re
 from pathlib import Path
 
-import chromadb
 from pypdf import PdfReader
-from sentence_transformers import SentenceTransformer
 
 from src import config
 
@@ -78,6 +76,9 @@ def build_chunks(pages: list[tuple[int, str]], source: str) -> list[dict]:
 
 
 def index(chunks: list[dict]) -> None:
+    import chromadb
+    from sentence_transformers import SentenceTransformer
+
     model = SentenceTransformer(config.EMBED_MODEL)
     embeddings = model.encode(
         [c["text"] for c in chunks], normalize_embeddings=True, show_progress_bar=True
